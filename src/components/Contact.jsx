@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { 
-  HiMail, HiUser, HiChat, HiPaperAirplane 
-} from 'react-icons/hi';  // Removed HiPhone, HiLocationMarker if not used
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+  HiMail, HiUser, HiChat, HiPaperAirplane, HiLocationMarker, HiPhone 
+} from 'react-icons/hi';
+import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
 
 const Contact = () => {
   const [ref, inView] = useInView({
@@ -18,6 +18,9 @@ const Contact = () => {
     message: ''
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -25,12 +28,17 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log('Form submitted:', formData);
-    // Reset form
-    setFormData({ name: '', email: '', message: '' });
+    setIsSubmitting(true);
+    
+    // Simulate form submission
+    setTimeout(() => {
+      setSubmitStatus('success');
+      setFormData({ name: '', email: '', message: '' });
+      setIsSubmitting(false);
+      setTimeout(() => setSubmitStatus(null), 3000);
+    }, 1500);
   };
 
   const contactInfo = [
@@ -75,12 +83,11 @@ const Contact = () => {
       variants={containerVariants}
       initial="hidden"
       animate={inView ? "visible" : "hidden"}
-      className="max-w-7xl mx-auto"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
     >
       <h2 className="section-title">Get In Touch</h2>
       
-      <div className="grid lg:grid-cols-3 gap-8">
-        {/* Contact Information */}
+      <div className="grid lg:grid-cols-3 gap-8 mt-8">
         <motion.div variants={itemVariants} className="lg:col-span-1 space-y-6">
           {contactInfo.map((info, index) => (
             <motion.a
@@ -91,35 +98,34 @@ const Contact = () => {
               whileHover={{ scale: 1.05, x: 5 }}
               className="card flex items-center gap-4 hover:border-blue-accent cursor-pointer group"
             >
-              <div className="w-12 h-12 bg-blue-accent/10 rounded-lg flex items-center justify-center text-blue-accent group-hover:bg-blue-accent group-hover:text-white transition-all duration-300">
+              <div className="w-12 h-12 bg-gradient-to-br from-blue-accent/20 to-blue-light/20 rounded-xl flex items-center justify-center text-blue-accent group-hover:bg-blue-accent group-hover:text-white transition-all duration-300">
                 {info.icon}
               </div>
               <div>
                 <p className="text-sm text-gray-400">{info.label}</p>
-                <p className="text-white font-medium">{info.value}</p>
+                <p className="text-white font-medium group-hover:text-blue-accent transition-colors">{info.value}</p>
               </div>
             </motion.a>
           ))}
           
-          {/* Social Links */}
           <div className="card">
             <h3 className="text-lg font-semibold text-white mb-4">Follow Me</h3>
             <div className="flex gap-4">
               <motion.a
-                whileHover={{ y: -3 }}
+                whileHover={{ y: -3, scale: 1.1 }}
                 href="https://github.com/droy65"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-blue-accent/10 rounded-lg flex items-center justify-center text-blue-accent hover:bg-blue-accent hover:text-white transition-all duration-300"
+                className="w-10 h-10 bg-gradient-to-br from-blue-accent/20 to-blue-light/20 rounded-xl flex items-center justify-center text-blue-accent hover:bg-blue-accent hover:text-white transition-all duration-300"
               >
                 <FaGithub size={20} />
               </motion.a>
               <motion.a
-                whileHover={{ y: -3 }}
+                whileHover={{ y: -3, scale: 1.1 }}
                 href="https://www.linkedin.com/in/diya32"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-blue-accent/10 rounded-lg flex items-center justify-center text-blue-accent hover:bg-blue-accent hover:text-white transition-all duration-300"
+                className="w-10 h-10 bg-gradient-to-br from-blue-accent/20 to-blue-light/20 rounded-xl flex items-center justify-center text-blue-accent hover:bg-blue-accent hover:text-white transition-all duration-300"
               >
                 <FaLinkedin size={20} />
               </motion.a>
@@ -127,7 +133,6 @@ const Contact = () => {
           </div>
         </motion.div>
         
-        {/* Contact Form */}
         <motion.div variants={itemVariants} className="lg:col-span-2">
           <form onSubmit={handleSubmit} className="card space-y-6">
             <div className="grid md:grid-cols-2 gap-6">
@@ -184,11 +189,31 @@ const Contact = () => {
               type="submit"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="btn-primary w-full flex items-center justify-center gap-2"
+              disabled={isSubmitting}
+              className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-50"
             >
-              <HiPaperAirplane />
-              Send Message
+              {isSubmitting ? (
+                <>
+                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <HiPaperAirplane />
+                  Send Message
+                </>
+              )}
             </motion.button>
+            
+            {submitStatus === 'success' && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-3 bg-green-500/20 border border-green-500/50 rounded-lg text-green-400 text-sm text-center"
+              >
+                Message sent successfully! I'll get back to you soon.
+              </motion.div>
+            )}
           </form>
         </motion.div>
       </div>

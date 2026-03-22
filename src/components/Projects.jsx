@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FaGithub, FaMicrochip, FaChartLine, FaBrain, FaChartBar } from 'react-icons/fa';
+import { FaGithub, FaMicrochip, FaChartLine, FaBrain, FaChartBar, FaStar } from 'react-icons/fa';
 import { SiPython, SiCplusplus, SiPowerbi } from 'react-icons/si';
 
 const Projects = () => {
@@ -82,18 +82,20 @@ const Projects = () => {
             whileHover={{ y: -10 }}
             className="group"
           >
-            <div className="card h-full relative overflow-hidden flex flex-col transition-all duration-300 hover:shadow-2xl hover:shadow-blue-accent/10">
-              {/* Gradient header with animated effect */}
-              <div className={`absolute top-0 left-0 right-0 h-2 bg-gradient-to-r ${project.color}`} />
+            <div className="card h-full relative overflow-hidden flex flex-col transition-all duration-500 hover:shadow-2xl hover:shadow-blue-accent/20">
+              <div className={`absolute inset-0 bg-gradient-to-r ${project.color} opacity-0 group-hover:opacity-10 transition-opacity duration-500`} />
               
-              {/* Icon Section */}
               <div className="flex items-center gap-3 mb-4">
-                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${project.color} p-0.5`}>
+                <motion.div 
+                  whileHover={{ rotate: 360 }}
+                  transition={{ duration: 0.5 }}
+                  className={`w-14 h-14 rounded-xl bg-gradient-to-br ${project.color} p-0.5`}
+                >
                   <div className="w-full h-full rounded-xl bg-dark flex items-center justify-center text-white">
                     {project.icons[0]}
                   </div>
-                </div>
-                <div className="text-blue-accent text-2xl">
+                </motion.div>
+                <div className="text-blue-accent text-3xl">
                   {project.icons[1]}
                 </div>
               </div>
@@ -107,7 +109,6 @@ const Projects = () => {
                   {project.description}
                 </p>
                 
-                {/* Features/Skills Tags */}
                 <div className="mb-4">
                   <div className="flex flex-wrap gap-2">
                     {project.features.slice(0, 3).map((feature, i) => (
@@ -126,7 +127,6 @@ const Projects = () => {
                   </div>
                 </div>
                 
-                {/* Technologies */}
                 <div className="mb-4">
                   <p className="text-gray-500 text-xs mb-2">Technologies Used:</p>
                   <div className="flex flex-wrap gap-2">
@@ -141,7 +141,6 @@ const Projects = () => {
                   </div>
                 </div>
                 
-                {/* GitHub Button Only - Removed Live Demo */}
                 <div className="flex pt-4 border-t border-gray-800">
                   <a
                     href={project.github}
@@ -154,55 +153,22 @@ const Projects = () => {
                   </a>
                 </div>
               </div>
-              
-              {/* Animated gradient overlay on hover */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileHover={{ opacity: 0.05 }}
-                className={`absolute inset-0 bg-gradient-to-br ${project.color} transition-opacity duration-300 pointer-events-none`}
-              />
             </div>
           </motion.div>
         ))}
       </div>
 
-      {/* Project Statistics */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ delay: 0.6 }}
-        className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4"
-      >
-        <div className="text-center p-4 rounded-lg bg-dark-card/20 backdrop-blur-sm border border-gray-800">
-          <div className="text-3xl font-bold text-blue-accent mb-2">{projects.length}</div>
-          <div className="text-gray-400 text-sm">Total Projects</div>
-        </div>
-        <div className="text-center p-4 rounded-lg bg-dark-card/20 backdrop-blur-sm border border-gray-800">
-          <div className="text-3xl font-bold text-blue-accent mb-2">4+</div>
-          <div className="text-gray-400 text-sm">Technologies Used</div>
-        </div>
-        <div className="text-center p-4 rounded-lg bg-dark-card/20 backdrop-blur-sm border border-gray-800">
-          <div className="text-3xl font-bold text-blue-accent mb-2">100%</div>
-          <div className="text-gray-400 text-sm">Project Completion</div>
-        </div>
-        <div className="text-center p-4 rounded-lg bg-dark-card/20 backdrop-blur-sm border border-gray-800">
-          <div className="text-3xl font-bold text-blue-accent mb-2">GitHub</div>
-          <div className="text-gray-400 text-sm">Open Source</div>
-        </div>
-      </motion.div>
-
-      {/* View All Projects Link */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={inView ? { opacity: 1 } : {}}
-        transition={{ delay: 0.8 }}
-        className="text-center mt-8"
+        className="mt-12 text-center"
       >
         <a
           href="https://github.com/droy65"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-blue-accent hover:text-blue-light transition-colors duration-300 group"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-accent/10 to-blue-light/10 rounded-full text-blue-accent hover:from-blue-accent/20 hover:to-blue-light/20 transition-all duration-300 group"
         >
           <span>View all projects on GitHub</span>
           <FaGithub className="group-hover:scale-110 transition-transform" />
