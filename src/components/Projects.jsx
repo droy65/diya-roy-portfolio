@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FaGithub, FaMicrochip, FaChartLine, FaBrain, FaChartBar, FaStar } from 'react-icons/fa';
+import { FaGithub, FaMicrochip, FaChartLine, FaBrain, FaChartBar, FaFilm, FaShoppingCart } from 'react-icons/fa';
 import { SiPython, SiCplusplus, SiPowerbi } from 'react-icons/si';
 
 const Projects = () => {
@@ -21,6 +21,24 @@ const Projects = () => {
       features: ["FCFS", "SJF", "Round Robin", "Priority", "MLFQ", "Real-time Visualization"]
     },
     {
+      title: "Movie Recommendation System",
+      description: "A content-based movie recommendation system built using C++ and Data Structures & Algorithms. Implements collaborative filtering and similarity metrics to suggest movies based on user preferences, genre similarity, and viewing history. Features include user ratings, movie database management, and personalized recommendations.",
+      technologies: ["C++", "Data Structures", "Algorithms", "File Handling"],
+      icons: [<SiCplusplus />, <FaFilm />],
+      github: "https://github.com/droy65/Movie-Recommendation-System",
+      color: "from-red-500 to-orange-500",
+      features: ["Content-Based Filtering", "Collaborative Filtering", "Similarity Metrics", "User Ratings", "Personalized Recommendations"]
+    },
+    {
+      title: "Exploratory Data Analysis on Retail Sales Tax",
+      description: "Comprehensive exploratory data analysis on retail sales tax data using Python and data visualization libraries. Performs data cleaning, statistical analysis, trend identification, and creates insightful visualizations to understand sales patterns, tax distributions, and business performance metrics.",
+      technologies: ["Python", "Pandas", "Seaborn", "Matplotlib", "NumPy"],
+      icons: [<SiPython />, <FaShoppingCart />],
+      github: "https://github.com/droy65/Retail-Sales-EDA",
+      color: "from-green-500 to-emerald-500",
+      features: ["Data Cleaning", "Statistical Analysis", "Trend Visualization", "Sales Patterns", "Tax Distribution Analysis"]
+    },
+    {
       title: "Temperature Pattern Analysis and Classification System",
       description: "A system designed to analyze temperature patterns and classify them using machine learning techniques to identify meaningful patterns in climate data, with predictive modeling and trend analysis capabilities.",
       technologies: ["Python", "Machine Learning", "Data Analysis", "Scikit-learn"],
@@ -35,7 +53,7 @@ const Projects = () => {
       technologies: ["C++", "Java", "Data Structures", "OOP"],
       icons: [<SiCplusplus />, <FaBrain />],
       github: "https://github.com/droy65/Java-Quiz-Application",
-      color: "from-green-500 to-emerald-500",
+      color: "from-yellow-500 to-orange-500",
       features: ["Dynamic Questions", "Score Tracking", "Multiple Difficulty", "Real-time Feedback"]
     },
     {
@@ -83,8 +101,10 @@ const Projects = () => {
             className="group"
           >
             <div className="card h-full relative overflow-hidden flex flex-col transition-all duration-500 hover:shadow-2xl hover:shadow-blue-accent/20">
+              {/* Gradient background on hover */}
               <div className={`absolute inset-0 bg-gradient-to-r ${project.color} opacity-0 group-hover:opacity-10 transition-opacity duration-500`} />
               
+              {/* Icon Section */}
               <div className="flex items-center gap-3 mb-4">
                 <motion.div 
                   whileHover={{ rotate: 360 }}
@@ -109,6 +129,7 @@ const Projects = () => {
                   {project.description}
                 </p>
                 
+                {/* Features/Skills Tags */}
                 <div className="mb-4">
                   <div className="flex flex-wrap gap-2">
                     {project.features.slice(0, 3).map((feature, i) => (
@@ -127,6 +148,7 @@ const Projects = () => {
                   </div>
                 </div>
                 
+                {/* Technologies */}
                 <div className="mb-4">
                   <p className="text-gray-500 text-xs mb-2">Technologies Used:</p>
                   <div className="flex flex-wrap gap-2">
@@ -141,6 +163,7 @@ const Projects = () => {
                   </div>
                 </div>
                 
+                {/* GitHub Button */}
                 <div className="flex pt-4 border-t border-gray-800">
                   <a
                     href={project.github}
@@ -158,11 +181,37 @@ const Projects = () => {
         ))}
       </div>
 
+      {/* Project Statistics */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ delay: 0.6 }}
-        className="mt-12 text-center"
+        className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4"
+      >
+        <div className="text-center p-4 rounded-xl bg-dark-card/20 backdrop-blur-sm border border-gray-800 hover:border-blue-accent/30 transition-all duration-300">
+          <div className="text-3xl font-bold text-blue-accent mb-2">{projects.length}</div>
+          <div className="text-gray-400 text-sm">Total Projects</div>
+        </div>
+        <div className="text-center p-4 rounded-xl bg-dark-card/20 backdrop-blur-sm border border-gray-800 hover:border-blue-accent/30 transition-all duration-300">
+          <div className="text-3xl font-bold text-blue-accent mb-2">6+</div>
+          <div className="text-gray-400 text-sm">Technologies Used</div>
+        </div>
+        <div className="text-center p-4 rounded-xl bg-dark-card/20 backdrop-blur-sm border border-gray-800 hover:border-blue-accent/30 transition-all duration-300">
+          <div className="text-3xl font-bold text-blue-accent mb-2">100%</div>
+          <div className="text-gray-400 text-sm">Project Completion</div>
+        </div>
+        <div className="text-center p-4 rounded-xl bg-dark-card/20 backdrop-blur-sm border border-gray-800 hover:border-blue-accent/30 transition-all duration-300">
+          <div className="text-3xl font-bold text-blue-accent mb-2">GitHub</div>
+          <div className="text-gray-400 text-sm">Open Source</div>
+        </div>
+      </motion.div>
+
+      {/* View All Projects Link */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={inView ? { opacity: 1 } : {}}
+        transition={{ delay: 0.8 }}
+        className="text-center mt-8"
       >
         <a
           href="https://github.com/droy65"
