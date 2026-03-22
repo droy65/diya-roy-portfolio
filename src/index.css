@@ -1,0 +1,64 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-dark text-gray-200 font-sans;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer components {
+  .section-title {
+    @apply text-3xl md:text-4xl font-display font-bold text-white mb-8;
+    /* Removed the relative positioning */
+  }
+  
+  /* Comment out or remove this entire block */
+  /* .section-title::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-1/2 h-1 bg-blue-accent rounded-full;
+  } */
+  
+  .card {
+    @apply bg-dark-card/50 backdrop-blur-sm border border-gray-800 rounded-xl p-6 
+           hover:border-blue-accent/30 transition-all duration-300 
+           shadow-xl hover:shadow-2xl hover:shadow-blue-accent/5;
+  }
+  
+  .btn-primary {
+    @apply px-6 py-3 bg-blue-accent text-white font-semibold rounded-lg 
+           hover:bg-blue-dark transition-all duration-300 
+           shadow-lg hover:shadow-blue-accent/25 
+           transform hover:-translate-y-0.5;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 bg-transparent border-2 border-blue-accent text-blue-accent 
+           font-semibold rounded-lg hover:bg-blue-accent/10 
+           transition-all duration-300 transform hover:-translate-y-0.5;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-blue-accent/30 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-blue-accent/50;
+}
