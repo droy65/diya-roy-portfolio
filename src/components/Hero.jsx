@@ -7,7 +7,7 @@ import profileImage from '../assets/profile.jpg';
 const Hero = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [typedText, setTypedText] = useState('');
-  const fullText = "BTech Computer Science Student | Aspiring Data Scientist";
+  const fullText = " Data Scientist | ML Engineer | Problem solver";
 
   useEffect(() => {
     let i = 0;
